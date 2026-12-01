@@ -24,6 +24,18 @@ export function ProjectGrid() {
         </div>
       </article></li>)}
     </ul>
-    <div className="project-more"><CalculateButton variant="outline" source="custom" title={"Ещё проекты"} projectSlug="custom" submitLabel="Обсудить проект" done={"Обсудим индивидуальный проект."} note={"Новые проекты сейчас в\u00a0разработке. Ваш дом готовы спроектировать и\u00a0изготовить индивидуально."}>Ещё проекты</CalculateButton></div>
+    <div className="project-more">
+      <CalculateButton
+        variant="outline"
+        source="custom"
+        title={"Бесплатно разработаем проект под ваш бюджет"}
+        note={"Учтём ваши пожелания к размерам, планировке и внешнему виду дачи. Подготовим проект и рассчитаем стоимость."}
+        projectSlug="custom"
+        submitLabel="Получить бесплатный проект"
+        done="Свяжемся с вами, чтобы обсудить проект."
+      >
+        Ещё проекты
+      </CalculateButton>
+    </div>
   </>;
 }

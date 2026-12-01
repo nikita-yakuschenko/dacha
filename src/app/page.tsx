@@ -1,4 +1,5 @@
 import { ProjectGrid } from "@/components/project-grid";
+import { LiveDachasGallery } from "@/components/live-dachas-gallery";
 import { ScrollTo } from "@/components/scroll-to";
 import { FaqList } from "@/components/faq-list";
 import { IconArrowDown, IconLeaf, IconTools, IconWallet } from "@tabler/icons-react";
@@ -12,6 +13,10 @@ export const metadata = { alternates: { canonical: "/" } };
 export default function Home() { return <main id="main">
   <section className="container hero" aria-labelledby="hero-title"><div className="hero-main"><div className="hero-copy"><h1 id="hero-title"><span className="hero-title-line">Своя дача</span><span className="hero-title-line">это просто</span></h1><p className="hero-description">Дома из мини-бруса для дачного сезона.<br />Просто выберите проект. Мы его изготовим и доставим, а если нужно, то соберём.</p><div className="hero-actions"><CalculateButton source="hero" /><ScrollTo to="projects" className="text-link">Выбрать свою дачу<IconArrowDown size={18} /></ScrollTo></div><ul className="hero-facts"><li><IconLeaf aria-hidden="true" />Просто выбрать</li><li><IconWallet aria-hidden="true" />Доступно купить</li><li><IconTools aria-hidden="true" />Легко собрать</li></ul></div><HouseImage priority src="/images/hero-garden.webp" sizes="(max-width: 767px) 100vw, 1440px" className="hero-image" /></div>{/* <QuickProjects /> — временно отключено до доработки мобильной версии */}</section>
   <section id="projects" className="container section" aria-labelledby="projects-title"><div className="section-heading"><h2 id="projects-title">Просто дачи</h2></div><ProjectGrid /></section>
+  <section id="live-dachas" className="container section" aria-labelledby="live-dachas-title">
+    <div className="section-heading"><h2 id="live-dachas-title">Просто дачи вживую</h2></div>
+    <LiveDachasGallery />
+  </section>
   <section id="specification" className="section section-tint"><div className="container"><div className="spec-intro"><h2>Простой набор</h2><CalculateButton source="specification">Обсудить комплектацию</CalculateButton></div><SpecKit /></div></section>
   <section id="calculation" tabIndex={-1} className="container section calc-section"><div className="section-heading"><h2>Просто заказать</h2></div><div className="calc-layout"><HouseImage className="calc-image" /><div className="lead-panel calc-lead"><h3>Заявка на расчёт</h3><p>Перезвоним, поможем выбрать проект и посчитаем стоимость с доставкой и монтажом.</p><ProjectLeadForm source="page" /></div></div></section>
   <section className="container section process-section"><h2>Просто пять шагов</h2><ProcessSteps /></section>
