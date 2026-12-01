@@ -1,4 +1,5 @@
 import { dachaLabels, describeLead, parseLead, type DachaLead } from "@/lib/dacha-lead";
+import { freeProjectExtras } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
@@ -55,8 +56,9 @@ async function createDeal(lead: DachaLead) {
   if (!described) throw new Error("crm");
   const projectId = lists.project.get(lead.project);
   const formatId = lists.format.get(lead.format);
-  const optionIds = lead.extras.map((id) => lists.options.get(id)).filter((id): id is string => Boolean(id));
-  if (!projectId || !formatId || optionIds.length !== lead.extras.length) throw new Error("crm");
+  const enumExtras = lead.extras.filter((id) => !freeProjectExtras.some((item) => item.id === id));
+  const optionIds = enumExtras.map((id) => lists.options.get(id)).filter((id): id is string => Boolean(id));
+  if (!projectId || !formatId || optionIds.length !== enumExtras.length) throw new Error("crm");
   const fields: Record<string, unknown> = {
     TITLE: described.title,
     CATEGORY_ID: 89,
@@ -77,7 +79,9 @@ async function createDeal(lead: DachaLead) {
     UTM_CONTENT: lead.attribution.utm_content,
     UTM_TERM: lead.attribution.utm_term,
   };
-  if (lead.question) fields.COMMENTS = lead.question;
+  const freeExtraNotes = freeProjectExtras.filter((item) => lead.extras.includes(item.id)).map((item) => `${item.name} — бесплатно`);
+  const comments = [lead.question, ...freeExtraNotes].filter(Boolean).join("\n");
+  if (comments) fields.COMMENTS = comments;
   if (described.area != null) fields.UF_CRM_DACHA_AREA = described.area;
   if (described.opportunity != null) {
     fields.OPPORTUNITY = described.opportunity;

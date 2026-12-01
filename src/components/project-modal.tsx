@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent, type UIEve
 import { flushSync } from "react-dom";
 import { Dialog } from "radix-ui";
 import Image from "next/image";
-import { IconChevronLeft, IconChevronRight, IconX, IconArrowRight } from "@tabler/icons-react";
+import { IconChevronLeft, IconChevronRight, IconX, IconArrowRight, IconTruck } from "@tabler/icons-react";
 import { assemblyPrice, extrasTotal, formatMeters, priceFor, projects, terracePrice, type ProjectId } from "@/lib/data";
 import { AnimatedPrice } from "./animated-price";
 import { ProjectPackages } from "./project-packages";
@@ -94,7 +94,7 @@ export function ProjectModal({ slug, onClose, returnFocus }: { slug: ProjectId; 
     const needed = () => {
       const header = node.querySelector<HTMLElement>(".project-modal-header");
       const config = node.querySelector<HTMLElement>(".project-config");
-      const lead = node.querySelector<HTMLElement>(".lead-panel");
+      const lead = node.querySelector<HTMLElement>(".project-lead");
       if (!header || !config || !lead) return node.scrollHeight;
       const headerBlock = header.offsetHeight + parseFloat(getComputedStyle(header).marginBottom);
       const pad = parseFloat(getComputedStyle(node).paddingBottom);
@@ -135,7 +135,7 @@ export function ProjectModal({ slug, onClose, returnFocus }: { slug: ProjectId; 
     { name: "Домокомплект", price: project.prices.kit, note: undefined, on: true },
     ...(terracePrice(project) > 0 ? [{ name: "Терраса", price: terracePrice(project), note: undefined, on: selection.terrace }] : []),
     { name: "Сборка", price: assemblyPrice(project, selection.terrace), note: undefined, on: format === "assembly" },
-    ...project.extras.map(item => ({ name: item.id === "piles" ? "Винтовые сваи" : item.id === "deck" ? "Крашенный профнастил" : item.name, price: item.price, note: item.onRequest ? "+\u00a0Запрос стоимости покраски" : undefined, on: selection.extras.includes(item.id) })),
+    ...project.extras.map(item => ({ name: item.id === "piles" ? "Винтовые сваи" : item.id === "deck" ? "Крашенный профнастил" : item.name, price: item.price, note: item.onRequest ? "+\u00a0Запрос стоимости покраски" : item.price === 0 ? item.name : undefined, on: selection.extras.includes(item.id) })),
   ];
   // Короткая подпись для нижней панели на телефоне
   const parts = [selection.terrace && "террасой", format === "assembly" && "сборкой"].filter(Boolean);
@@ -269,12 +269,15 @@ export function ProjectModal({ slug, onClose, returnFocus }: { slug: ProjectId; 
     const item = media[next];
     if (item.kind === "plan") metrikaGoal("project_media", { project: slug, action: "plan", source: "card" });
   }
+  const projectTitle = <>{"Просто дача\u00a0"}<span className="name-mark">{project.area}</span></>;
+  const projectDimensions = <p><span>{formatMeters(project.width)} × {formatMeters(project.depth)} м</span><span>{project.area} м²</span></p>;
   return <Dialog.Root open onOpenChange={open => { if (!open) { metrikaGoal("project_dialog", { project: slug, action: "close" }); onClose(); } }}><Dialog.Portal><Dialog.Overlay className="project-modal-overlay" /><Dialog.Content ref={dialogRef} className="project-modal" aria-describedby={undefined} onEscapeKeyDown={event => { if (viewerOpen) { event.preventDefault(); closeViewer(); } }} onCloseAutoFocus={event => { event.preventDefault(); returnFocus?.focus(); }}>
     <Dialog.Close className="project-modal-close" aria-label="Закрыть проект"><IconX size={20} /></Dialog.Close>
     <header className="project-modal-header">
-      <div className="project-title"><Dialog.Title asChild><h2>{"Просто дача\u00a0"}<span className="name-mark">{project.area}</span></h2></Dialog.Title><p><span>{formatMeters(project.width)} × {formatMeters(project.depth)} м</span><span>{project.area} м²</span></p></div>
+      <div className="project-title"><Dialog.Title asChild><h2>{projectTitle}</h2></Dialog.Title>{projectDimensions}</div>
       <p className="project-column-label">Комплектация</p>
       <p className="project-column-label">Заявка на расчёт</p>
+      <a className="site-phone header-phone project-modal-phone" href="tel:+78312344044">+7 (831) 234-40-44</a>
     </header>
     <div className="project-modal-grid">
       <section className="project-media" aria-label="Фото и планировка">
@@ -284,15 +287,21 @@ export function ProjectModal({ slug, onClose, returnFocus }: { slug: ProjectId; 
         <button type="button" className="project-media-switch" data-hidden={slide === planSlide} inert={slide === planSlide} onClick={e => showSlide(planSlide, e.currentTarget)}>Планировка</button>
         <div className="project-media-dots">{media.map((item, i) => <button key={item.src} type="button" aria-label={item.label} aria-current={slide === i} onClick={e => showSlide(i, e.currentTarget)} />)}</div>
       </section>
-      <section className="project-config" aria-label="Комплектация и цены"><ProjectPackages project={project} /></section>
-      <aside className="lead-panel" ref={leadRef} aria-label="Заявка на расчёт">
-        <h3>Заявка на расчёт</h3>
-        <ul className="lead-receipt">{receipt.map(line => <li key={line.name} data-on={line.on} inert={!line.on}><div><p>
-          {line.note ? <strong>{line.note}</strong> : <><strong>{line.name}</strong><span className="lead-receipt-price"><AnimatedPrice value={line.price} currency={false} /></span>{line.name === "Домокомплект" ? <span className="lead-note" data-on={format !== "assembly"} inert={format === "assembly"}><span><span>{"Комплект для\u00a0самостоятельной сборки."}</span></span></span> : null}</>}
-        </p></div></li>)}</ul>
-        <p className="lead-total"><span>Итого</span><strong className="lead-price"><AnimatedPrice value={total} currency={false} /></strong></p>
-        <ProjectLeadForm project={project} source="project" />
-      </aside>
+      <section className="project-config" aria-label="Комплектация и цены">
+        <div className="project-title project-title-mobile"><h2>{projectTitle}</h2>{projectDimensions}</div>
+        <ProjectPackages project={project} />
+      </section>
+      <div className="project-lead">
+        <aside className="lead-panel" ref={leadRef} aria-label="Заявка на расчёт">
+          <h3>Заявка на расчёт</h3>
+          <ul className="lead-receipt">{receipt.map(line => <li key={line.name} data-on={line.on} inert={!line.on}><div><p>
+            {line.note ? <strong>{line.note}</strong> : <><strong>{line.name}</strong><span className="lead-receipt-price"><AnimatedPrice value={line.price} currency={false} /></span>{line.name === "Домокомплект" ? <span className="lead-note" data-on={format !== "assembly"} inert={format === "assembly"}><span><span>{"Комплект для\u00a0самостоятельной сборки."}</span></span></span> : null}</>}
+          </p></div></li>)}</ul>
+          <p className="lead-total"><span>Итого</span><strong className="lead-price"><AnimatedPrice value={total} currency={false} /></strong></p>
+          <ProjectLeadForm project={project} source="project" />
+        </aside>
+        <p className="package-extra"><IconTruck size={20} stroke={1.6} aria-hidden="true" />{"Доставка в\u00a0стоимость не\u00a0включена и\u00a0оплачивается отдельно."}</p>
+      </div>
     </div>
     <div className="project-viewer" data-open={viewerOpen} data-kind={current.kind} data-thumbs={thumbsNear ? "near" : "away"} inert={!viewerOpen} role="group" aria-label={current.label} onKeyDown={event => { if (event.key === "ArrowRight") { event.preventDefault(); stepViewer(1); } if (event.key === "ArrowLeft") { event.preventDefault(); stepViewer(-1); } }} onPointerMove={event => { if (event.pointerType !== "mouse") return; const thumbs = event.currentTarget.querySelector(".project-viewer-thumbs"); if (!thumbs) return; const rect = thumbs.getBoundingClientRect(); const pad = 72; const near = event.clientX >= rect.left - pad && event.clientX <= rect.right + pad && event.clientY >= rect.top - pad && event.clientY <= rect.bottom + 24; setThumbsNear(value => value === near ? value : near); }} onPointerLeave={() => setThumbsNear(false)} onPointerDown={viewerPointerDown} onClick={event => { if ((event.target as HTMLElement).closest("button")) return; if (viewerIgnoreClick.current) { viewerIgnoreClick.current = false; return; } closeViewer(); }}>
       <div className="project-viewer-stage" ref={stageRef}><div className="project-viewer-track" ref={trackRef}>{[media[(viewerIndex - 1 + media.length) % media.length], current, media[(viewerIndex + 1) % media.length]].map((item, slot) => <div className="project-viewer-item" data-kind={item.kind} key={slot}><Image src={item.src} alt={item.kind === "plan" ? `Планировка, ${project.name}` : project.name} fill sizes="1360px" draggable={false} unoptimized /></div>)}</div>

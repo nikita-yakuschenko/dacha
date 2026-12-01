@@ -1,6 +1,6 @@
-import { extrasTotal, priceFor, projects } from "./data";
+import { extrasTotal, priceFor, projects, freeProjectExtras } from "./data";
 
-const extraIds = new Set(["paint"]);
+const extraIds = new Set(["paint", ...freeProjectExtras.map((item) => item.id)]);
 
 export const dachaLabels = {
   project: new Map<string, string>([...projects.map((project) => [project.slug, project.name.replaceAll("\u00a0", " ")] as const), ["custom", "Свой вариант"]]),
