@@ -35,3 +35,22 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: mkdir -p .impeccable/review
       - run: npm run test:ui
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency: dacha-production
+    steps:
+      - name: Trigger Dokploy production deployment
+        env:
+          DOKPLOY_TOKEN: ${{ secrets.DOKPLOY_DACHA_WEBHOOK_TOKEN }}
+        run: |
+          test -n "$DOKPLOY_TOKEN"
+          payload=$(jq -nc --arg sha "$GITHUB_SHA" '{ref:"refs/heads/main",after:$sha,head_commit:{id:$sha,message:("GitHub Actions deploy "+$sha)}}')
+          status=$(curl --silent --max-time 30 --output /dev/null --write-out '%{http_code}' \
+            --header 'Content-Type: application/json' --header 'X-GitHub-Event: push' \
+            --data "$payload" "https://development.avgst.ru/api/deploy/compose/$DOKPLOY_TOKEN")
+          echo "Dokploy returned HTTP $status"
+          test "$status" = 200
