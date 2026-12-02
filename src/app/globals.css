@@ -983,7 +983,7 @@ button.project-viewer-nav:active:not(:disabled) { transform: translateY(-50%) sc
 .hero-facts li:first-child { padding-left: 0; border-left: 0; }
 .hero-facts li svg { flex-shrink: 0; width: 28px; height: 28px; color: var(--primary); }
 .hero-footnote-reference { white-space: nowrap; }
-.hero-footnote-link { padding: 0; border: 0; background: none; color: var(--primary); cursor: pointer; }
+.hero-footnote-link { padding: 0; border: 0; background: none; color: var(--primary); line-height: 1; cursor: pointer; }
 .hero-footnote { margin: 12px 0 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.5; scroll-margin-top: 100px; }
 @media (max-width: 1200px) { .hero-facts li { padding-left: 10px; font-size: 14px; } .hero-facts li svg { width: 24px; height: 24px; } }
 /* Узкий телефон: три подписи в строку не входят — та же сетка столбиком */
