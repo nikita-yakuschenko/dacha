@@ -19,7 +19,7 @@ export default function Home() { return <main id="main">
     done="Обсудим ваш проект и ответим на вопросы."
   >Зафиксировать цену</CalculateButton><ScrollTo to="projects" className="text-link">Выбрать свою дачу<IconArrowDown size={18} /></ScrollTo></div>
     <ul className="hero-facts">
-      <li><IconBox aria-hidden="true" /><span>Бесплатное <span className="hero-footnote-reference">хранение<sup><a className="hero-footnote-link" href="#hero-storage-note" aria-label="Уточнить срок бесплатного хранения">*</a></sup></span></span></li>
+      <li><IconBox aria-hidden="true" /><span>Бесплатное <span className="hero-footnote-reference">хранение<sup><ScrollTo className="hero-footnote-link" to="hero-storage-note" aria-label="Уточнить срок бесплатного хранения">*</ScrollTo></sup></span></span></li>
       <li><IconLockCheck aria-hidden="true" /><span>Фиксация <span className="hero-fact-phrase">выгодной цены</span></span></li>
       <li><IconCalendarCheck aria-hidden="true" /><span>Готовность к <span className="hero-fact-phrase">дачному сезону</span></span></li>
     </ul>
