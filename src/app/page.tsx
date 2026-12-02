@@ -11,7 +11,7 @@ import { SpecKit } from "@/components/spec-kit";
 import { ProcessSteps } from "@/components/process-steps";
 export const metadata = { alternates: { canonical: "/" } };
 export default function Home() { return <main id="main">
-  <section className="container hero" aria-labelledby="hero-title"><div className="hero-main"><div className="hero-copy"><h1 id="hero-title"><span className="hero-title-line">Своя <span className="name-mark">дача</span></span>{" "}<span className="hero-title-line">по выгодной цене</span></h1><p className="hero-description"><strong>Дома из мини-бруса для дачного сезона.</strong></p><div className="hero-actions"><CalculateButton
+  <section className="container hero" aria-labelledby="hero-title"><div className="hero-main"><div className="hero-copy"><h1 id="hero-title"><span className="hero-title-line">Своя <span className="name-mark">дача</span></span>{" "}<span className="hero-title-line">по выгодной цене</span></h1><p className="hero-description"><strong>Дома из мини-бруса для дачного сезона.</strong>Бесплатное хранение до начала строительства.</p><div className="hero-actions"><CalculateButton
     source="hero"
     title="Зафиксировать цену"
     note="Заключите договор сейчас, и мы сохраним за вами текущую цену на дачу и согласуем удобные для вас условия оплаты."
