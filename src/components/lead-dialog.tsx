@@ -24,10 +24,11 @@ function liftAboveKeyboard(node: HTMLDivElement | null) {
 }
 
 // Кнопка расчёта открывает окно с формой заявки прямо на месте
-export function CalculateButton({ children = "Получить расчёт", project, format, className, variant = "default", source, title = "Заявка на\u00a0расчёт", note, projectSlug, submitLabel, done }: { children?: ReactNode; project?: ProjectId; format?: Format; className?: string; variant?: "default" | "outline" | "ghost" | "light"; source: string; title?: string; note?: ReactNode; projectSlug?: string; submitLabel?: string; done?: string }) {
+export function CalculateButton({ children = "Получить расчёт", project, format, className, variant = "default", source, title = "Заявка на\u00a0расчёт", note, projectSlug, submitLabel, done, interest }: { children?: ReactNode; project?: ProjectId; format?: Format; className?: string; variant?: "default" | "outline" | "ghost" | "light"; source: string; title?: string; note?: ReactNode; projectSlug?: string; submitLabel?: string; done?: string; interest?: string }) {
   const { selection, update } = useSelection();
+  const selectedCreditTitle = interest && project ? "Условия покупки выбранной дачи" : title;
   function open() {
-    update({ ...(project ? { project } : {}), ...(format ? { format } : {}) });
+    update({ ...(project ? { project } : {}), ...(format ? { format } : {}), ...(interest && project && project !== selection.project ? { terrace: false, extras: [] } : {}) });
     track({ event: "calculation_open", project: project || selection.project, format: format || selection.format });
     metrikaGoal("calculation_open", { source });
   }
@@ -36,9 +37,9 @@ export function CalculateButton({ children = "Получить расчёт", pr
     <Dialog.Portal>
       <Dialog.Overlay className="project-modal-overlay" />
       <Dialog.Content ref={liftAboveKeyboard} className="lead-panel lead-dialog" aria-describedby={undefined} onOpenAutoFocus={event => { event.preventDefault(); (event.currentTarget as HTMLElement).focus(); }}>
-        <Dialog.Title asChild><h3>{title}</h3></Dialog.Title>
+        <Dialog.Title asChild><h3>{selectedCreditTitle}</h3></Dialog.Title>
         {note ? <p className="lead-dialog-note">{note}</p> : null}
-        <ProjectLeadForm source={source} projectSlug={projectSlug} submitLabel={submitLabel} done={done} />
+        <ProjectLeadForm source={source} projectSlug={projectSlug} submitLabel={submitLabel} done={done} interest={interest} />
         <Dialog.Close className="lead-dialog-close" aria-label="Закрыть"><IconX size={20} /></Dialog.Close>
       </Dialog.Content>
     </Dialog.Portal>

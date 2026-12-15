@@ -18,6 +18,7 @@ export default function Home() { return <main id="main">
     submitLabel="Отправить заявку"
     done="Обсудим ваш проект и ответим на вопросы."
   >Зафиксировать цену</CalculateButton><ScrollTo to="projects" className="text-link">Выбрать свою дачу<IconArrowDown size={18} /></ScrollTo></div>
+    <div className="credit-hero-line"><strong>Дачу можно купить в кредит от 10%</strong><p>Для покупки в кредит сообщите об этом менеджеру по телефону или выберите покупку в кредит, оформляя заявку.</p></div>
     <ul className="hero-facts">
       <li><IconBox aria-hidden="true" /><span>Бесплатное <span className="hero-footnote-reference">хранение<sup><ScrollTo className="hero-footnote-link" to="hero-storage-note" aria-label="Уточнить срок бесплатного хранения">*</ScrollTo></sup></span></span></li>
       <li><IconLockCheck aria-hidden="true" /><span>Фиксация <span className="hero-fact-phrase">выгодной цены</span></span></li>
@@ -28,6 +29,7 @@ export default function Home() { return <main id="main">
     {/* <QuickProjects /> — временно отключено до доработки мобильной версии */}
   </section>
   <section id="projects" className="container section" aria-labelledby="projects-title"><div className="section-heading"><h2 id="projects-title">Просто дачи</h2></div><ProjectGrid /></section>
+  <section className="container credit-editorial" aria-labelledby="credit-title"><div><span className="credit-eyebrow">Способ оплаты</span><h2 id="credit-title">Выбранную дачу можно купить в кредит</h2><p>Выберите проект и комплектацию. Условия покупки в кредит обсудим отдельно.</p></div><CalculateButton source="credit-editorial" interest="Покупка в кредит" title="Условия покупки в кредит">Узнать условия кредита</CalculateButton></section>
   <section id="live-dachas" className="container section" aria-labelledby="live-dachas-title">
     <div className="section-heading"><h2 id="live-dachas-title">Просто дачи вживую</h2></div>
     <LiveDachasGallery />

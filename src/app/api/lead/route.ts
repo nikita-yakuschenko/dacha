@@ -80,7 +80,7 @@ async function createDeal(lead: DachaLead) {
     UTM_TERM: lead.attribution.utm_term,
   };
   const freeExtraNotes = freeProjectExtras.filter((item) => lead.extras.includes(item.id)).map((item) => `${item.name} — бесплатно`);
-  const comments = [lead.question, ...freeExtraNotes].filter(Boolean).join("\n");
+  const comments = [lead.interest, lead.question, ...freeExtraNotes].filter(Boolean).join("\n");
   if (comments) fields.COMMENTS = comments;
   if (described.area != null) fields.UF_CRM_DACHA_AREA = described.area;
   if (described.opportunity != null) {

@@ -22,7 +22,7 @@ function maskPhone(value: string) {
   return masked;
 }
 
-export function ProjectLeadForm({ project, projectSlug, source, submitLabel = "Получить расчёт", done }: { project?: Project; projectSlug?: string; source: string; submitLabel?: string; done?: string }) {
+export function ProjectLeadForm({ project, projectSlug, source, submitLabel = "Получить расчёт", done, interest }: { project?: Project; projectSlug?: string; source: string; submitLabel?: string; done?: string; interest?: string }) {
   const { selection } = useSelection();
   const id = useId();
   const [name, setName] = useState("");
@@ -53,7 +53,7 @@ export function ProjectLeadForm({ project, projectSlug, source, submitLabel = "�
     requestId.current ||= crypto.randomUUID();
     try {
       const slug = project?.slug ?? projectSlug ?? selection.project;
-      const response = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": requestId.current }, body: JSON.stringify({ name: name.trim(), channel: "phone", contact: phone, project: slug, format: projectSlug ? "kit" : format, terrace: projectSlug ? false : selection.terrace, extras: projectSlug ? [] : selection.extras, attribution: getAttribution() }), signal: AbortSignal.timeout(15000) });
+      const response = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": requestId.current }, body: JSON.stringify({ name: name.trim(), channel: "phone", contact: phone, project: slug, format: projectSlug ? "kit" : format, terrace: projectSlug ? false : selection.terrace, extras: projectSlug ? [] : selection.extras, ...(interest ? { interest } : {}), attribution: getAttribution() }), signal: AbortSignal.timeout(15000) });
       const receipt: { accepted?: boolean; id?: string } = await response.json();
       if (!response.ok || receipt.accepted !== true || !receipt.id) throw new Error("No receipt");
       track({ event: "lead_accepted", project: slug, format: projectSlug ? "kit" : format });

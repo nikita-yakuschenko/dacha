@@ -18,6 +18,7 @@ export type DachaLead = {
   extras: string[];
   attribution: Partial<Record<(typeof utmKeys)[number], string>>;
   question?: string;
+  interest?: "Покупка в кредит";
   requestId: string;
 };
 
@@ -56,5 +57,6 @@ export function parseLead(body: unknown, requestId: string | null): { ok: true; 
     if (!utmKeys.includes(key as (typeof utmKeys)[number]) || typeof value !== "string" || value.length > 200) return { ok: false };
     if (value) utm[key as (typeof utmKeys)[number]] = value;
   }
-  return { ok: true, lead: { name, phone: `+${phoneDigits}`, project, format: input.format, terrace: input.terrace, extras, attribution: utm, question, requestId } };
+  if (input.interest !== undefined && input.interest !== "Покупка в кредит") return { ok: false };
+  return { ok: true, lead: { name, phone: `+${phoneDigits}`, project, format: input.format, terrace: input.terrace, extras, attribution: utm, question, ...(input.interest ? { interest: "Покупка в кредит" as const } : {}), requestId } };
 }

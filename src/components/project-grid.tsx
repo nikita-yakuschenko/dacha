@@ -16,7 +16,7 @@ export function ProjectGrid() {
     </div>
     <ul className="project-grid">
       {visible.map(p => <li key={p.slug}><article className="project-tile">
-        <div className="project-tile-image"><Image src={p.thumbnail} alt="" fill sizes="(max-width: 767px) 50vw, (max-width: 1200px) 33vw, 480px" unoptimized /></div>
+        <div className="project-tile-image"><Image src={p.thumbnail} alt="" fill sizes="(max-width: 767px) 50vw, (max-width: 1200px) 33vw, 480px" unoptimized /><CalculateButton className="credit-catalog-link" variant="ghost" project={p.slug} format="kit" source="credit-catalog" interest="Покупка в кредит" title="Условия покупки в кредит">Можно в кредит</CalculateButton></div>
         <div className="project-tile-body">
           <h3><ProjectTrigger project={p.slug} className="project-tile-trigger">{"Просто дача\u00a0"}<span className="name-mark">{p.area}</span></ProjectTrigger></h3>
           <span>{formatMeters(p.width)} × {formatMeters(p.depth)} м · {p.area} м²</span>
