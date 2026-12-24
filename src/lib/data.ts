@@ -11,18 +11,18 @@ const sizes: Record<number, { width: number; depth: number }> = {
 };
 // Базовая стоимость домокомплекта и сборка из прайса «НН МБ»
 const offers: Record<number, { kit: number; build: number }> = {
-  10: { kit: 266000, build: 94000 },
-  16: { kit: 351000, build: 122000 },
-  24: { kit: 488000, build: 142000 },
-  25: { kit: 513000, build: 154000 },
-  26: { kit: 682000, build: 198000 },
-  27: { kit: 583000, build: 173000 },
-  33: { kit: 712000, build: 209000 },
-  36: { kit: 543000, build: 173000 },
-  40: { kit: 760000, build: 237000 },
-  43: { kit: 864000, build: 261000 },
-  47: { kit: 826000, build: 260000 },
-  50: { kit: 786000, build: 240000 },
+  10: { kit: 278000, build: 98000 },
+  16: { kit: 371000, build: 131000 },
+  24: { kit: 527000, build: 159000 },
+  25: { kit: 571000, build: 181000 },
+  26: { kit: 705000, build: 207000 },
+  27: { kit: 621000, build: 189000 },
+  33: { kit: 745000, build: 225000 },
+  36: { kit: 570000, build: 185000 },
+  40: { kit: 825000, build: 265000 },
+  43: { kit: 927000, build: 297000 },
+  47: { kit: 886000, build: 285000 },
+  50: { kit: 843000, build: 265000 },
 };
 // Допы из прайса, кроме сборки: она уже переключается отдельно
 const extras: Record<number, { name: string; price: number }[]> = {
